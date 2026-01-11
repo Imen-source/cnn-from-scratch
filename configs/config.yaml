@@ -1,0 +1,20 @@
+seed: 42
+device: cpu
+
+training:
+  batch_size: 64
+  epochs: 10
+  learning_rate: 0.001
+
+dataset:
+  name: fashion_mnist
+  data_dir: data
+  num_classes: 10
+
+augmentation:
+  enabled: true
+
+paths:
+  plots_dir: plots
+  checkpoints_dir: experiments/checkpoints
+  logs_dir: experiments/logs
