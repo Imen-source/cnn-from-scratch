@@ -10,3 +10,6 @@ experiments/logs/
 
 # Notebooks output
 .ipynb_checkpoints/
+
+notebooks/
+
