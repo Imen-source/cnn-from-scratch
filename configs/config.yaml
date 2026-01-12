@@ -18,3 +18,8 @@ paths:
   plots_dir: plots
   checkpoints_dir: experiments/checkpoints
   logs_dir: experiments/logs
+
+# Optional CLI overrides (handled automatically)
+cli:
+  epochs: null   # can be overridden via --epochs
+  learning_rate: null  # can be overridden via --lr
