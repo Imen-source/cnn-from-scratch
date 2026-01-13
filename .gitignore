@@ -1,0 +1,15 @@
+# Model files
+experiments/checkpoints/*.pt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+experiments/logs/
+
+# Notebooks output
+.ipynb_checkpoints/
+
+notebooks/
+

@@ -1,14 +1,36 @@
 # CNN from Scratch on Fashion-MNIST
 
+A complete **machine learning engineering project** demonstrating how to build, train, evaluate, and deploy a Convolutional Neural Network (CNN) using PyTorch on the Fashion‑MNIST dataset.
+
+This repository goes beyond simple model training and includes:
+
+* Reproducible training pipeline (CLI)
+* Experiment tracking
+* Evaluation & visualization
+* REST API inference (FastAPI)
+* Docker-ready deployment setup
+
+---
+
 ## Project Overview
-This project demonstrates building a **Convolutional Neural Network (CNN) from scratch** using PyTorch, trained on the **Fashion-MNIST** dataset.  
-The goal is to gain **deep practical understanding of CNNs**, experiment with **data augmentation**, and produce **visual outputs** for portfolio or internship purposes.
+
+This project demonstrates building a **CNN from scratch** using PyTorch, trained on the **Fashion‑MNIST** dataset.
+
+Goals:
+
+* Deep practical understanding of CNNs
+* Compare training **with vs without data augmentation**
+* Apply ML engineering best practices (reproducibility, evaluation, modularity)
+* Serve the trained model via a **REST API**
+* Prepare a clean project suitable for **internships & portfolio**
 
 ---
 
 ## Dataset
-- **Fashion-MNIST**: 28x28 grayscale images of 10 clothing categories:
-  1. T-shirt/top
+
+* **Fashion‑MNIST**: 28×28 grayscale images of 10 clothing categories:
+
+  1. T‑shirt/top
   2. Trouser
   3. Pullover
   4. Dress
@@ -18,10 +40,14 @@ The goal is to gain **deep practical understanding of CNNs**, experiment with **
   8. Sneaker
   9. Bag
   10. Ankle boot
-- Split into:
-  - **Training set:** 60,000 images  
-  - **Test set:** 10,000 images
-- Two experiments:
+
+* Split:
+
+  * Training: 60,000 images
+  * Test: 10,000 images
+
+* Two experiments:
+
   1. **No augmentation** (original images)
   2. **With augmentation** (RandomHorizontalFlip + RandomCrop)
 
@@ -29,116 +55,220 @@ The goal is to gain **deep practical understanding of CNNs**, experiment with **
 
 ## CNN Architecture
 
-Input: 1x28x28
-Conv2d(1 → 16, kernel=3, padding=1) → ReLU
-MaxPool2d(2x2)
-Conv2d(16 → 32, kernel=3, padding=1) → ReLU
-MaxPool2d(2x2)
+```
+Input: 1 × 28 × 28
+
+Conv2d(1 → 16, kernel=3, padding=1)
+ReLU
+MaxPool2d(2×2)
+
+Conv2d(16 → 32, kernel=3, padding=1)
+ReLU
+MaxPool2d(2×2)
+
 Flatten
-Linear(3277 → 128) → ReLU
+Linear(32768 → 128)
+ReLU
 Dropout(0.5)
 Linear(128 → 10)
+```
 
-markdown
-Copy code
+### Layer Explanation
 
-**Layer Explanation:**
-- **Conv2d**: Detects local features (edges, textures) from images.  
-- **ReLU**: Adds non-linearity to learn complex patterns.  
-- **MaxPool2d**: Reduces spatial dimensions and keeps dominant features.  
-- **Flatten**: Converts 2D feature maps to 1D vector for fully connected layers.  
-- **Linear**: Maps learned features to class probabilities.  
-- **Dropout**: Prevents overfitting by randomly dropping neurons during training.
+* **Conv2d** – extracts local spatial features (edges, textures, shapes)
+* **ReLU** – introduces non‑linearity
+* **MaxPool2d** – reduces spatial size & keeps dominant features
+* **Flatten** – converts feature maps to vectors
+* **Linear** – classifies features
+* **Dropout** – regularization to reduce overfitting
 
 ---
 
 ## Training Details
 
-- **Loss function:** CrossEntropyLoss (for multi-class classification)  
-- **Optimizer:** Adam  
-- **Epochs:** 10  
-- **Batch size:** 64  
-- **Device:** CPU (runs on any machine without GPU/CUDA)  
+* Loss: `CrossEntropyLoss`
+* Optimizer: `Adam`
+* Epochs: 10
+* Batch size: 64
+* Device: CPU (GPU optional)
+* Seeds fixed for reproducibility
 
-**Experiments:**
+### Experiments
 
-1. **No augmentation:**  
-   - Model trained on original images.  
-   - Observed **faster convergence**, slightly higher test accuracy.  
-   - Some overfitting may occur.
+**1. No augmentation**
 
-2. **With augmentation:**  
-   - Model trained with RandomHorizontalFlip + RandomCrop.  
-   - Introduces **variability in images**, improving generalization.  
-   - Slightly slower training, sometimes slightly lower test accuracy on original test set, but more robust overall.
+* Faster convergence
+* Slightly higher test accuracy
+* More risk of overfitting
+
+**2. With augmentation**
+
+* Better generalization
+* Slightly slower training
+* More robust to real‑world variations
 
 ---
 
 ## Results
 
-### Test Accuracy
-
-| Experiment           | Test Accuracy |
-|---------------------|---------------|
-| No Augmentation      | 91.0%         |
-| With Augmentation    | 88.0%         |
+| Experiment        | Test Accuracy |
+| ----------------- | ------------- |
+| No augmentation   | 91.0%         |
+| With augmentation | 88.0%         |
 
 ### Observations
-- Data augmentation helps the model **generalize better**.  
-- Dropout effectively reduces overfitting.  
-- Confusion matrices show which classes are often confused (e.g., T-shirt vs Shirt).  
-- CPU-only training works fine; no GPU required.
+
+* Augmentation improves generalization
+* Dropout reduces overfitting
+* Some confusion between similar classes (T‑shirt vs Shirt)
+* CPU‑only training is sufficient
 
 ---
 
 ## Visualizations
 
-- **Training curves:** loss & accuracy per epoch  
-- **Confusion matrices:** for each experiment  
-- All plots are saved in the `plots/` folder automatically when running `cnn_from_scratch.py`.
+Automatically generated:
+
+* Training loss & accuracy curves
+* Confusion matrices
+
+Saved in:
+
+```
+plots/
+```
+
+---
+
+## ML Engineering Features
+
+* Modular training pipeline
+* CLI arguments for training & evaluation
+* Deterministic runs (seed control)
+* Experiment folders
+* Metrics logging
+* Model serialization (`.pt`)
+* FastAPI inference server
+
+---
+
+## REST API Inference (FastAPI)
+
+A trained model can be served using FastAPI.
+
+Example endpoint:
+
+```
+POST /predict
+```
+
+Input: image file (28×28 grayscale)
+
+Output:
+
+```json
+{
+  "class": "Sneaker",
+  "confidence": 0.97
+}
+```
+
+---
+
+## Docker Support
+
+The project includes a Dockerfile for containerized inference.
+
+> ⚠️ Note (Windows users): Docker requires Docker Desktop + WSL2 correctly configured. If Docker is not working locally, the project can still be cloned and run normally, or built on another machine/server.
+
+Once Docker is available:
+
+```
+docker build -t cnn-api .
+docker run -p 8000:8000 cnn-api
+```
+
+---
+
+## Installation
+
+```
+pip install -r requirements.txt
+```
 
 ---
 
 ## Usage
 
-1. **Install dependencies:**
+### Train model
 
-```bash
-pip install -r requirements.txt
-Run the script:
+```
+python train.py --epochs 10 --batch-size 64 --augmentation true
+```
 
-bash
-Copy code
-python cnn_from_scratch.py
-Automatically runs both experiments (with and without augmentation)
+### Evaluate model
 
-Saves plots to plots/ folder
+```
+python evaluate.py --model checkpoints/model.pt
+```
 
-Prints epoch-by-epoch loss and accuracy
+### Run API
 
-Folder Structure
-php
-Copy code
+```
+uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+---
+
+## Folder Structure
+
+```
 cnn-from-scratch/
-├── cnn_from_scratch.py       # Full CNN implementation
-├── README.md                 # Project explanation
-├── requirements.txt          # Dependencies
-├── plots/                    # Saved training curves & confusion matrices
-└── logs/                     # Optional: logs for future MLflow or metrics
-Key Takeaways
-Built a CNN from scratch with no prebuilt architectures.
+│
+├── src/                    # Model, dataset, training code
+├── scripts/                # CLI scripts
+├── api.py                  # FastAPI app
+├── Dockerfile              # Container definition
+├── requirements.txt
+├── README.md
+├── plots/                  # Training curves & confusion matrices
+├── experiments/            # Saved runs & configs
+├── checkpoints/            # Trained models
+└── logs/
+```
 
-Gained hands-on understanding of convolutions, pooling, backpropagation, and regularization.
+---
 
-Learned the effect of data augmentation on model generalization.
+## Key Takeaways
 
-Produced a fully reproducible project suitable for internships or portfolio showcase.
+* Implemented CNN from scratch
+* Understood convolutions, pooling, backpropagation & regularization
+* Compared augmentation strategies
+* Built reproducible training pipeline
+* Deployed model via REST API
+* Prepared Docker‑ready inference system
 
-Optional Improvements
-Add more augmentations (rotation, scaling, color jitter)
+This project reflects **real‑world ML engineering practices**, not just academic training.
 
-Test different optimizers (SGD, RMSProp)
+---
 
-Visualize learned filters to see what the network detects
+## Optional Improvements
 
-Integrate MLflow for more structured logging of experiments
+* Add more augmentations (rotation, CutMix, color jitter)
+* Try other optimizers (SGD, RMSProp)
+* Hyperparameter tuning
+* Visualize learned filters
+* Add MLflow or Weights & Biases tracking
+* Add CI (GitHub Actions) for testing & linting
+
+---
+
+## Author
+
+Imen Fer
+
+Machine Learning / AI Student
+
+---
+
+If you are a recruiter or reviewer: this project is designed to demonstrate both **deep learning fundamentals** and **production‑oriented ML system design**.
